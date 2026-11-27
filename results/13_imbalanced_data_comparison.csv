@@ -1,0 +1,6 @@
+Method,ROC-AUC (mean),ROC-AUC (std),Average predicted probability (%),Recall at 0.5,Precision at 0.5
+No resampling (final model),0.79,0.0073,2.6663,0.0,0.0
+Class weights (balanced),0.7901,0.006,37.5373,0.7286,0.063
+Random under-sampling,0.7886,0.0061,38.2668,0.7277,0.062
+Random oversampling,0.7902,0.006,37.5011,0.7259,0.0628
+SMOTE,0.7898,0.0063,35.4091,0.7175,0.0645

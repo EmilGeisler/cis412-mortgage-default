@@ -1,0 +1,5 @@
+,Holdout ROC-AUC,Test ROC-AUC,Defaults caught in riskiest 10% (%),Defaults caught in riskiest 20% (%),Average predicted probability (%)
+Logistic regression (C=0.01) — FINAL,0.7836,0.7865,38.9292,58.5299,2.6706
+Decision tree (depth 5),0.7523,0.7552,31.3067,52.3593,2.6844
+Random forest (300 trees),0.7797,0.7804,37.8403,56.6243,2.6637
+Gradient boosting (150 trees),0.7847,0.7866,38.4755,58.3485,2.6661

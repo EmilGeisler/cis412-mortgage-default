@@ -1,0 +1,27 @@
+Group,Change,Odds ratio,Training loans in category,Change in odds (%)
+Numbers,+10 credit score points,0.8578,,-14.2178
+Numbers,+5 points debt-to-income ratio (%),1.1695,,16.951
+Numbers,Debt-to-income above 43% (extra jump),1.1887,,18.8672
+Numbers,+5 points loan-to-value (%),1.0435,,4.3528
+Numbers,+5 points combined loan-to-value (%),1.0354,,3.5415
+Numbers,Loan-to-value above 95% (extra jump),1.4165,,41.6458
+Numbers,+0.25 points interest rate,1.0285,,2.8539
+Numbers,+5 points mortgage insurance coverage (%),1.0494,,4.9381
+Numbers,"+$50,000 loan amount",1.0548,,5.4841
+Numbers,+60 months loan term,1.1249,,12.4869
+Numbers,+1 housing unit,1.2149,,21.4925
+Numbers,Two or more borrowers (vs one),0.4956,,-50.4394
+Numbers,LTV and CLTV both +5 points,1.0805,,8.0484
+first_time_buyer,Unknown (vs Not first-time buyer),0.155,32.0,-84.4987
+first_time_buyer,First-time buyer (vs Not first-time buyer),1.171,26821.0,17.0981
+occupancy,Investment property (vs Primary home),1.3539,11038.0,35.3932
+occupancy,Second home (vs Primary home),1.0042,6546.0,0.4181
+channel,Broker (vs Retail),1.1376,18796.0,13.7569
+channel,Correspondent (vs Retail),1.054,55694.0,5.4025
+property_type,Condo (vs Single-family),1.0207,11634.0,2.0695
+property_type,Co-op (vs Single-family),1.133,315.0,13.3048
+property_type,Manufactured housing (vs Single-family),1.1593,467.0,15.9265
+property_type,Planned unit development (vs Single-family),1.0003,41914.0,0.0256
+loan_purpose,Cash-out refinance (vs Purchase),1.5036,39102.0,50.3596
+loan_purpose,No cash-out refinance (vs Purchase),1.0558,52600.0,5.5793
+super_conforming,Super-conforming (large) loan (vs Regular loan),1.2028,6207.0,20.2764

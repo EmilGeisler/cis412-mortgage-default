@@ -1,0 +1,13 @@
+,Value
+Final model,Logistic regression (C=0.01) — FINAL
+Test ROC-AUC,0.787
+Best benchmark test ROC-AUC (gradient boosting),0.787
+Decision tree test ROC-AUC,0.755
+% of defaults in riskiest 10%,38.9
+% of defaults in riskiest 20%,58.5
+Average predicted vs actual default rate (%),2.67 vs 2.67
+"EV, flag riskiest 10%, loss 20% ($M)",12.6
+"EV, flag when p > 4.8%, loss 20% ($M)",14.25
+Loans flagged by that threshold (%),16.0
+"Stress test ROC-AUC (train ≤2016, test ≥2017)",0.746
+Pre-COVID ROC-AUC (2009–2014 only),0.828

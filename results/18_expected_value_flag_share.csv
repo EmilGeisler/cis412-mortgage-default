@@ -1,0 +1,19 @@
+Model,Policy,Loss rate,Loans flagged (%),Defaults caught,Defaults caught (% of all),Good loans flagged,Losses avoided ($M),Profit lost ($M),Expected value ($M)
+Logistic regression (C=0.01) — FINAL,Flag riskiest 5%,10%,5.001,281,25.499,1785,7.012,4.378,2.634
+Logistic regression (C=0.01) — FINAL,Flag riskiest 5%,20%,5.001,281,25.499,1785,14.023,4.378,9.646
+Logistic regression (C=0.01) — FINAL,Flag riskiest 5%,30%,5.001,281,25.499,1785,21.035,4.378,16.657
+Logistic regression (C=0.01) — FINAL,Flag riskiest 10%,10%,9.999,429,38.929,3702,10.851,9.101,1.75
+Logistic regression (C=0.01) — FINAL,Flag riskiest 10%,20%,9.999,429,38.929,3702,21.702,9.101,12.601
+Logistic regression (C=0.01) — FINAL,Flag riskiest 10%,30%,9.999,429,38.929,3702,32.553,9.101,23.452
+Logistic regression (C=0.01) — FINAL,Flag riskiest 20%,10%,20.0,645,58.53,7618,16.374,18.681,-2.307
+Logistic regression (C=0.01) — FINAL,Flag riskiest 20%,20%,20.0,645,58.53,7618,32.747,18.681,14.066
+Logistic regression (C=0.01) — FINAL,Flag riskiest 20%,30%,20.0,645,58.53,7618,49.12,18.681,30.44
+Decision tree (depth 5),Flag riskiest 5%,10%,5.001,201,18.24,1865,4.589,3.601,0.987
+Decision tree (depth 5),Flag riskiest 5%,20%,5.001,201,18.24,1865,9.177,3.601,5.576
+Decision tree (depth 5),Flag riskiest 5%,30%,5.001,201,18.24,1865,13.766,3.601,10.164
+Decision tree (depth 5),Flag riskiest 10%,10%,9.999,345,31.307,3786,7.926,8.127,-0.202
+Decision tree (depth 5),Flag riskiest 10%,20%,9.999,345,31.307,3786,15.852,8.127,7.724
+Decision tree (depth 5),Flag riskiest 10%,30%,9.999,345,31.307,3786,23.777,8.127,15.65
+Decision tree (depth 5),Flag riskiest 20%,10%,20.0,577,52.359,7686,13.655,16.854,-3.199
+Decision tree (depth 5),Flag riskiest 20%,20%,20.0,577,52.359,7686,27.31,16.854,10.456
+Decision tree (depth 5),Flag riskiest 20%,30%,20.0,577,52.359,7686,40.966,16.854,24.112

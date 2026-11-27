@@ -1,0 +1,15 @@
+# Local Python environment and editor files
+.venv/
+.idea/
+__pycache__/
+.DS_Store
+
+# Raw data: large, and Freddie Mac requires registration to download it — keep it out of the repo
+data_merged.csv
+
+# Course materials and documents with student names
+Examples:lecture/
+*.docx
+
+# Old outputs
+results/_old_v2/

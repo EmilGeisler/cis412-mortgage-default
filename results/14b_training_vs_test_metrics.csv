@@ -1,0 +1,12 @@
+Model,Data,Cut-off,ROC-AUC,Accuracy,Precision,Recall,F1,Loans flagged (%)
+Logistic regression (C=0.01) — FINAL,Training,p > 4.76%,0.7944,0.8419,0.0889,0.5332,0.1524,15.9917
+Logistic regression (C=0.01) — FINAL,Test,p > 4.76%,0.7865,0.8409,0.0864,0.5191,0.1482,16.0164
+Decision tree (depth 5),Training,p > 4.76%,0.7701,0.8133,0.077,0.5462,0.135,18.9127
+Decision tree (depth 5),Test,p > 4.76%,0.7552,0.8087,0.0714,0.5145,0.1255,19.209
+Random forest (300 trees),Training,p > 4.76%,0.8417,0.8431,0.1004,0.6133,0.1726,16.2901
+Random forest (300 trees),Test,p > 4.76%,0.7804,0.8365,0.0826,0.5073,0.142,16.3891
+Gradient boosting (150 trees),Training,p > 4.76%,0.8212,0.8398,0.0951,0.5879,0.1637,16.4898
+Gradient boosting (150 trees),Test,p > 4.76%,0.7866,0.8346,0.084,0.5254,0.1449,16.6772
+"Baseline: always predict ""no default""",Training,-,0.5,0.9733,0.0,0.0,0.0,0.0
+"Baseline: always predict ""no default""",Test,-,0.5,0.9733,0.0,0.0,0.0,0.0
+Logistic regression (C=0.01) — FINAL,Test,p > 50% (default setting),0.7865,0.9733,0.0,0.0,0.0,0.0

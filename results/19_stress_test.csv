@@ -1,0 +1,3 @@
+Model,ROC-AUC,Defaults caught in riskiest 10% (%),Average predicted probability (%),Actual default rate (%)
+Logistic regression (C=0.01) — FINAL,0.746,31.257,2.443,4.366
+Decision tree (depth 5),0.718,27.636,2.13,4.366

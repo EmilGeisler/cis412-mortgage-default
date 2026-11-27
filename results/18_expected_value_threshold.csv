@@ -1,0 +1,4 @@
+Loss rate,Flag when p >,Loans flagged (%),Defaults caught,Defaults caught (% of all),Good loans flagged,Losses avoided ($M),Profit lost ($M),Expected value ($M)
+10%,9.09%,5.228,283,25.681,1877,7.068,4.596,2.471
+20%,4.76%,16.016,572,51.906,6045,29.042,14.787,14.255
+30%,3.23%,25.735,729,66.152,9903,55.049,24.409,30.64
