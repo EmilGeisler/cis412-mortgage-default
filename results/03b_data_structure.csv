@@ -1,9 +1,12 @@
 ,Value
 Loans in the file,240000.0
 Columns in the file,35.0
+Loans not in the current Freddie Mac sample (left out),2284.0
 HARP loans removed,33432.0
-Loans used,206568.0
-Defaults among loans used,5509.0
-Default rate (%),2.67
+Loans used,204284.0
+Defaults among loans used,2427.0
+Default rate (%),1.19
+"Defaults among loans used, original target",5488.0
+"Default rate, original target (%)",2.69
 Number columns used as inputs,12.0
 Category columns used as inputs,8.0

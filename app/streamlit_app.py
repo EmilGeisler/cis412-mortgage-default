@@ -348,9 +348,10 @@ with tab_about:
     st.subheader('Data')
     st.markdown(
         '- **Source:** Freddie Mac Single-Family Loan-Level Dataset — 20,000 randomly sampled loans per year, '
-        'originated 2009–2020 (240,000 loans; HARP refinances removed).\n'
+        'originated 2009–2020 (240,000 loans; HARP refinances removed; 204,284 loans used).\n'
         '- **Target:** 1 if the loan becomes 90+ days late, is foreclosed or ends in a loss sale within its first '
-        '60 months, otherwise 0. About 2.7% of loans default.\n'
+        '60 months, otherwise 0. A late month does not count when Freddie Mac marks it as an approved forbearance '
+        'plan or a disaster delinquency (e.g. COVID payment pauses in 2020–2021). About 1.2% of loans default.\n'
         '- **Inputs:** only what is known on approval day — credit score, debt-to-income, loan-to-value, '
         'interest rate, loan amount and term, purpose, occupancy, property type, state, channel and lender. '
         'Payment history is used only to build the target.\n'
@@ -366,12 +367,12 @@ with tab_about:
 
     st.subheader('Limitations')
     st.markdown(
-        '- **COVID:** for loans from 2015–2020 most "defaults" fall between April 2020 and December 2021, when many '
-        'borrowers paused payments under forbearance. These are hard to predict from approval-day data: on '
-        'pre-COVID loans (2009–2014) the same model reaches a ROC-AUC of about 0.83.\n'
-        '- **Changing economy:** trained on 2009–2016 and tested on 2017–2020, the model still ranked loans well, '
-        'but its average predicted default rate was far below the actual rate. The probabilities must be monitored '
-        'and recalibrated when conditions change.\n'
+        '- **Definition of default:** approved COVID forbearance is not counted as default. If it were (the original '
+        'target), 63% of the defaults would be payment pauses from April 2020 – December 2021 and the default rate '
+        'would be 2.7% instead of 1.2%. A servicer that bears the cost of payment pauses may prefer that definition.\n'
+        '- **Changing economy:** trained on 2009–2016 and tested on 2017–2020, the model still ranked loans well and '
+        'predicted the default rate of the newer loans closely. The probabilities must still be monitored and '
+        'recalibrated when conditions change.\n'
         '- **Expected value:** the loss and profit rates are assumptions (scenarios), not measured values.\n'
         '- **Interest rates** depend on the year the loan was made; rates far above the 2009–2020 range are outside '
         'what the model has seen.')
@@ -381,10 +382,12 @@ with tab_about:
         st.dataframe(stress.round(3), width='stretch')
     covid = read_csv('20_covid_window_by_year.csv', index_col=0)
     if covid is not None:
-        st.markdown('**Defaults dated April 2020 – December 2021, by origination year**')
-        covid = covid.rename(columns={'loans': 'Loans', 'defaults': 'Defaults',
-                                      'defaults_Apr2020_Dec2021': 'Defaults Apr 2020 – Dec 2021',
-                                      'default_rate_%': 'Default rate (%)',
-                                      '%_of_defaults_in_COVID_window': '% of defaults in that window'})
+        st.markdown('**Default rate by origination year — original target (forbearance counts) vs final target**')
+        covid = covid.rename(columns={'loans': 'Loans', 'defaults_original': 'Defaults, original target',
+                                      'original_defaults_Apr2020_Dec2021': 'Of which Apr 2020 – Dec 2021',
+                                      'defaults_final': 'Defaults, final target',
+                                      'default_rate_original_%': 'Default rate, original (%)',
+                                      'default_rate_final_%': 'Default rate, final (%)',
+                                      '%_of_original_defaults_in_COVID_window': '% of original defaults in that window'})
         covid.index.name = 'Origination year'
         st.dataframe(covid.round(1), width='stretch')

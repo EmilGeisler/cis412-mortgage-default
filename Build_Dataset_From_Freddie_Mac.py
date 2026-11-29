@@ -6,7 +6,7 @@
 #         raw/sample_YYYY/sample_perf_YYYY.txt   (one row per loan per month: payment history)
 #         for YYYY = 2009 ... 2020, downloaded from Freddie Mac's SFLLD page ("sample" files)
 # Output: data_merged_rebuilt.csv          one row per loan: origination data + default label
-#         target_excl_forbearance.csv      alternative label that ignores COVID forbearance
+#         target_excl_forbearance.csv      the final target: default label (and month) without COVID forbearance
 #         results/00_integration_check.csv agreement with the team's data_merged.csv
 #
 # What "integration" means here:
@@ -136,7 +136,8 @@ else:
 
 columns = ORIG_COLUMNS + ['vintage', 'default', 'default_month', 'actual_loss']
 rebuilt[columns].to_csv(os.path.join(project, 'data_merged_rebuilt.csv'), index=False)
-rebuilt[['loan_id', 'default', 'default_excl_forbearance', 'ever_forbearance']].to_csv(
+rebuilt[['loan_id', 'default', 'default_month', 'default_excl_forbearance', 'default_month_excl_forbearance',
+         'ever_forbearance']].to_csv(
     os.path.join(project, 'target_excl_forbearance.csv'), index=False)
 
 

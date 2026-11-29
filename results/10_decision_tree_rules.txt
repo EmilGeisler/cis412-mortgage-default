@@ -1,46 +1,46 @@
-|--- credit_score <= 749.50
-|   |--- credit_score <= 694.50
+|--- credit_score <= 722.50
+|   |--- credit_score <= 681.50
 |   |   |--- multiple_borrowers <= 0.50
 |   |   |   |--- credit_score <= 656.50
 |   |   |   |   |--- truncated branch of depth 2
 |   |   |   |--- credit_score >  656.50
 |   |   |   |   |--- truncated branch of depth 2
 |   |   |--- multiple_borrowers >  0.50
-|   |   |   |--- orig_rate <= 3.78
+|   |   |   |--- credit_score <= 634.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- orig_rate >  3.78
+|   |   |   |--- credit_score >  634.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |--- credit_score >  694.50
+|   |--- credit_score >  681.50
 |   |   |--- multiple_borrowers <= 0.50
-|   |   |   |--- cltv <= 90.50
+|   |   |   |--- cltv <= 86.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- cltv >  90.50
+|   |   |   |--- cltv >  86.50
 |   |   |   |   |--- truncated branch of depth 2
 |   |   |--- multiple_borrowers >  0.50
-|   |   |   |--- dti <= 40.50
+|   |   |   |--- dti <= 33.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- dti >  40.50
+|   |   |   |--- dti >  33.50
 |   |   |   |   |--- truncated branch of depth 2
-|--- credit_score >  749.50
-|   |--- dti <= 31.50
-|   |   |--- multiple_borrowers <= 0.50
-|   |   |   |--- credit_score <= 793.50
+|--- credit_score >  722.50
+|   |--- multiple_borrowers <= 0.50
+|   |   |--- credit_score <= 756.50
+|   |   |   |--- cltv <= 89.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- credit_score >  793.50
+|   |   |   |--- cltv >  89.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |--- multiple_borrowers >  0.50
-|   |   |   |--- cltv <= 74.50
+|   |   |--- credit_score >  756.50
+|   |   |   |--- dti <= 42.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- cltv >  74.50
+|   |   |   |--- dti >  42.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |--- dti >  31.50
-|   |   |--- multiple_borrowers <= 0.50
-|   |   |   |--- ltv <= 91.50
+|   |--- multiple_borrowers >  0.50
+|   |   |--- credit_score <= 778.50
+|   |   |   |--- dti <= 31.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- ltv >  91.50
+|   |   |   |--- dti >  31.50
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |--- multiple_borrowers >  0.50
-|   |   |   |--- dti <= 43.50
+|   |   |--- credit_score >  778.50
+|   |   |   |--- orig_rate <= 5.00
 |   |   |   |   |--- truncated branch of depth 2
-|   |   |   |--- dti >  43.50
+|   |   |   |--- orig_rate >  5.00
 |   |   |   |   |--- truncated branch of depth 2

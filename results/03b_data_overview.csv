@@ -1,39 +1,41 @@
 Column,Meaning,Type,Distinct values,Blank (%),Placeholder code (%),Missing in total (%),Use
 credit_score,Borrower credit score at origination,Number,251,0.0,0.011,0.011,Input
 first_payment_date,First payment date (YYYYMM),Number,153,0.0,0.0,0.0,Dropped: date (loan term kept)
-first_time_buyer,First-time homebuyer (Y/N),Category,3,0.0,0.016,0.016,Input
-maturity_date,Maturity date (YYYYMM),Number,393,0.0,0.0,0.0,Dropped: date (loan term kept)
-msa,Metropolitan area code,Category,454,10.538,0.0,10.538,Dropped: can stand in for race (fairness)
+first_time_buyer,First-time homebuyer (Y/N),Category,3,0.0,0.017,0.017,Input
+maturity_date,Maturity date (YYYYMM),Number,392,0.0,0.0,0.0,Dropped: date (loan term kept)
+msa,Metropolitan area code,Category,453,10.577,0.0,10.577,Dropped: can stand in for race (fairness)
 mi_pct,Mortgage insurance coverage (%),Number,12,0.0,0.001,0.001,Input
 num_units,Number of housing units (1-4),Number,5,0.0,0.009,0.009,Input
 occupancy,"Primary home, second home or investment",Category,3,0.0,0.0,0.0,Input
 cltv,Combined loan-to-value incl. other loans (%),Number,102,0.0,0.003,0.003,Input
 dti,Debt-to-income ratio (%),Number,66,0.0,0.024,0.024,Input
-orig_upb,Loan amount ($),Number,796,0.0,0.0,0.0,Input
+orig_upb,Loan amount ($),Number,792,0.0,0.0,0.0,Input
 ltv,Loan-to-value (%),Number,98,0.0,0.003,0.003,Input
-orig_rate,Interest rate (%),Number,1067,0.0,0.0,0.0,Input
+orig_rate,Interest rate (%),Number,1041,0.0,0.0,0.0,Input
 channel,"Retail, broker or correspondent",Category,3,0.0,0.0,0.0,Input
 prepay_penalty,Prepayment penalty (Y/N),Category,1,0.0,0.0,0.0,Dropped: only one value
 amort_type,Amortization type (fixed rate),Category,1,0.0,0.0,0.0,Dropped: only one value
 state,Property state,Category,54,0.0,0.0,0.0,Input
 property_type,"Single-family, condo, PUD, ...",Category,5,0.0,0.0,0.0,Input
 zip3,First 3 digits of ZIP code,Category,887,0.0,0.0,0.0,Dropped: can stand in for race (fairness)
-loan_id,Loan ID,Category,206568,0.0,0.0,0.0,ID only
+loan_id,Loan ID,Category,204284,0.0,0.0,0.0,ID only
 loan_purpose,Purchase or refinance,Category,3,0.0,0.0,0.0,Input
 loan_term,Loan term (months),Number,151,0.0,0.0,0.0,Input
 num_borrowers,Number of borrowers,Number,6,0.0,0.003,0.003,"Input, as multiple_borrowers (1 vs 2+)"
 seller_name,Lender that sold the loan,Category,70,0.0,0.0,0.0,Input
 super_conforming,Super-conforming (high-cost area) loan,Category,2,0.0,0.0,0.0,Input
 pre_harp_id,Earlier loan ID for HARP loans,Category,0,100.0,0.0,100.0,Dropped: ID
-special_program,Affordable-housing program indicator,Category,2,96.692,0.0,96.692,Dropped: more than 50% missing
+special_program,Affordable-housing program indicator,Category,2,96.694,0.0,96.694,Dropped: more than 50% missing
 harp,HARP refinance (Y/N),Category,1,0.0,0.0,0.0,Used to remove HARP loans
-valuation_method,How the home value was set,Number,3,0.0,88.876,88.876,Dropped: more than 50% missing
+valuation_method,How the home value was set,Number,3,0.0,89.87,89.87,Dropped: more than 50% missing
 interest_only,Interest-only loan (Y/N),Category,1,0.0,0.0,0.0,Dropped: only one value
 vantage_score,Alternative credit score,Number,1,0.0,100.0,100.0,Dropped: more than 50% missing
 vintage,Origination year,Number,12,0.0,0.0,0.0,Used for the split and stress test only
-default,TARGET: default within 60 months (1/0),Number,2,0.0,0.0,0.0,Target
-default_month,Month of default (payment history),Number,61,97.333,0.0,97.333,Used only to build the target
+default,"TARGET: default within 60 months, forbearance not counted (1/0)",Number,2,0.0,0.0,0.0,Target
+default_month,Month of default (payment history),Number,61,98.812,0.0,98.812,Used only to build the target
 actual_loss,"Loss on the loan, $ (payment history)",Number,430,0.0,0.0,0.0,Used only to build the target
+default_original,Original target: every 90+ days late month counts (1/0),Number,2,0.0,0.0,0.0,Comparison only (Section 20b)
+default_month_original,"Month of default, original target",Number,61,97.314,0.0,97.314,Comparison only (Section 20)
 multiple_borrowers,NEW: 2 or more borrowers (1/0),Number,2,,,0.003,Input (feature engineering)
 high_dti,NEW: debt-to-income above 43% (1/0),Number,2,,,0.024,Input (feature engineering)
 low_equity,NEW: loan-to-value above 95% (1/0),Number,2,,,0.003,Input (feature engineering)
