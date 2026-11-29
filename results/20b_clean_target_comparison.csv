@@ -1,0 +1,9 @@
+Target,Model,Test ROC-AUC,Defaults caught in riskiest 10% (%),Average predicted probability (%),Actual default rate (%)
+Original target,Logistic regression (C=0.01) — FINAL,0.7863,38.9445,2.6912,2.6902
+Original target,Decision tree (depth 5),0.7529,31.1192,2.7051,2.6902
+Original target,Gradient boosting (150 trees),0.7859,37.8526,2.6865,2.6902
+Without forbearance,Logistic regression (C=0.01) — FINAL,0.7986,44.2623,1.1897,1.1946
+Without forbearance,Decision tree (depth 5),0.7607,37.5,1.1885,1.1946
+Without forbearance,Gradient boosting (150 trees),0.7923,43.4426,1.1854,1.1946
+Original target,"Stress test (train ≤2016, test ≥2017) — Logistic regression (C=0.01) — FINAL",0.7451,31.0114,2.461,4.468
+Without forbearance,"Stress test (train ≤2016, test ≥2017) — Logistic regression (C=0.01) — FINAL",0.7772,38.6986,1.3685,1.521

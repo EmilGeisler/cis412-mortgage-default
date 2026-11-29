@@ -11,3 +11,6 @@ Average predicted vs actual default rate (%),2.67 vs 2.67
 Loans flagged by that threshold (%),16.0
 "Stress test ROC-AUC (train ≤2016, test ≥2017)",0.746
 Pre-COVID ROC-AUC (2009–2014 only),0.828
+"Robustness — test ROC-AUC, target without forbearance",0.799
+"Robustness — % of defaults in riskiest 10%, without forbearance",44.3
+"Robustness — stress test predicted vs actual (%), without forbearance",1.37 vs 1.52

@@ -11,6 +11,7 @@ found in the riskiest 10% of loans, and predicted probabilities that match the a
 | Path | What it is |
 |---|---|
 | `Default_Machine_Learning_Freddi_Mac_v3.py` | Full analysis: cleaning, information gain, decision tree, logistic regression, random forest, gradient boosting, imbalanced data, evaluation, expected value, stress test |
+| `Build_Dataset_From_Freddie_Mac.py` | Builds the dataset from the raw Freddie Mac sample files (`raw/sample_YYYY/`): joins origination and monthly performance data, and writes the cleaner target without COVID forbearance (`target_excl_forbearance.csv`) |
 | `data_merged.csv` | One row per loan (not in the repository) |
 | `results/` | Charts (PNG) and tables (CSV) created by the analysis |
 | `model/final_model.json` | The final model as a plain formula — used by the app |
@@ -26,6 +27,12 @@ uv run python Default_Machine_Learning_Freddi_Mac_v3.py
 ```
 
 `data_merged.csv` must be in the same folder as the script. Runtime: about 2–4 minutes.
+
+**Robustness check (Section 20b):** if `target_excl_forbearance.csv` is in the same folder, the script also
+trains the same models on a cleaner target that does not count approved COVID forbearance or disaster
+delinquencies as default (test ROC-AUC 0.799; stress test predicted 1.37% vs actual 1.52%). Create the file
+with `Build_Dataset_From_Freddie_Mac.py` from the raw Freddie Mac sample files (free registration at
+freddiemac.com). Without the file, Section 20b is skipped.
 
 ## Run the app locally
 

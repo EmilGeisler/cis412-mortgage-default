@@ -3,6 +3,7 @@
 # Freddie Mac loans 2009–2020
 # ---------------------------------------------------------
 # Input : data_merged.csv in the SAME FOLDER as this script (one row per loan, 240,000 loans)
+#         target_excl_forbearance.csv (optional, same folder) — cleaner target for Section 20b
 # Output: results/ inside that folder (charts as PNG + tables as CSV)
 #         model/final_logistic_regression.joblib (the final model as a scikit-learn object)
 #         model/final_model.json (the same model as a plain formula — used by the Streamlit app)
@@ -32,6 +33,9 @@
 #     from the cost-benefit numbers
 #   - Stress test and pre-COVID label check run on the final model
 #   - The final model is saved for the Streamlit app
+#   - Robustness check (Section 20b): the same models on a cleaner target that does not count
+#     approved COVID forbearance as default (needs target_excl_forbearance.csv, made by
+#     Build_Dataset_From_Freddie_Mac.py from the raw Freddie Mac files)
 #
 # Course concepts used:
 #   entropy and information gain, decision tree (criterion='entropy'), logistic regression,
@@ -1063,6 +1067,82 @@ print('Pre-COVID loans:', len(pre), '| defaults:', int(y_all.loc[pre].sum()),
       '| default rate:', round(y_all.loc[pre].mean() * 100, 3), '%')
 
 
+# %% Section 20b — Robustness check: target WITHOUT COVID forbearance
+# Section 20 showed that most defaults of 2015–2020 loans fall in the COVID period.
+# Freddie Mac's monthly performance file has two flags that tell us WHY a loan was late:
+#   Borrower Assistance Status = 'F'  -> the loan was in an approved forbearance plan
+#   Delinquency Due to Disaster = 'Y' -> the delinquency was caused by a declared disaster
+# Build_Dataset_From_Freddie_Mac.py reads the raw Freddie Mac files and writes
+# target_excl_forbearance.csv with a second target:
+#   default_excl_forbearance = 1 only if the first 90+ days late month is NOT a forbearance
+#   or disaster month, or the loan ended in foreclosure / short sale / REO (always counted).
+# Here we train the SAME models with the SAME inputs, settings and train/test split on that
+# cleaner target. This is a robustness check: the main results above keep the original target.
+# Note: compare ROC-AUC only between models scored on the same target and the same test loans.
+
+clean_file = os.path.join(project, 'target_excl_forbearance.csv')
+if not os.path.exists(clean_file):
+    print('target_excl_forbearance.csv not found — run Build_Dataset_From_Freddie_Mac.py first. '
+          'Section 20b skipped.')
+    clean_compare = None
+else:
+    clean_target = pd.read_csv(clean_file, dtype={'loan_id': str}).set_index('loan_id')
+    loan_ids = data.loc[df.index, 'loan_id']
+    has_clean = loan_ids.isin(clean_target.index)          # a few 2020 loans are no longer in Freddie Mac's sample
+    y_clean = pd.Series(loan_ids.map(clean_target['default_excl_forbearance']).values, index=df.index)
+
+    c_train = [i for i in idx_train if has_clean[i]]
+    c_test = [i for i in idx_test if has_clean[i]]
+    print('Loans with both targets — training:', len(c_train), '| test:', len(c_test),
+          '| not in the current Freddie Mac sample:', int((~has_clean).sum()))
+
+    # Default rate by origination year, original vs cleaner target
+    by_year = pd.DataFrame({
+        'Original target (%)': y_all[has_clean].groupby(df.loc[has_clean, 'vintage']).mean() * 100,
+        'Without forbearance (%)': y_clean[has_clean].groupby(df.loc[has_clean, 'vintage']).mean() * 100})
+    print(by_year.round(2))
+    save_table(by_year.round(2), '20b_default_rate_by_year_clean_target.csv')
+
+    plt.figure(figsize=(9, 4.5))
+    xpos = np.arange(len(by_year))
+    plt.bar(xpos - 0.2, by_year['Original target (%)'], width=0.4, label='Original target')
+    plt.bar(xpos + 0.2, by_year['Without forbearance (%)'], width=0.4, label='Without COVID forbearance')
+    plt.xticks(xpos, by_year.index)
+    plt.ylabel('Default rate (%)')
+    plt.title('Default rate by origination year — original vs cleaner target')
+    plt.legend()
+    save_and_show('20b_default_rate_by_year_clean_target.png')
+
+    # Same models, same split, two targets
+    Xc_train, Xc_test = fill_missing(X_all.loc[c_train], X_all.loc[c_test])
+    rows = []
+    for target_name, y_t in [('Original target', y_all), ('Without forbearance', y_clean)]:
+        for kind in ['logit', 'tree', 'boost']:
+            p = make_model(kind).fit(Xc_train, y_t.loc[c_train]).predict_proba(Xc_test)[:, 1]
+            rows.append({'Target': target_name, 'Model': names[kind],
+                         'Test ROC-AUC': roc_auc_score(y_t.loc[c_test], p),
+                         'Defaults caught in riskiest 10% (%)': top_share_caught(y_t.loc[c_test], p, 0.10),
+                         'Average predicted probability (%)': p.mean() * 100,
+                         'Actual default rate (%)': y_t.loc[c_test].mean() * 100})
+
+    # Stress test (train 2009–2016, test 2017–2020) with both targets — final model
+    s_old = [i for i in df.index[df['vintage'] <= 2016] if has_clean[i]]
+    s_new = [i for i in df.index[df['vintage'] >= 2017] if has_clean[i]]
+    Xo, Xn = fill_missing(X_all.loc[s_old], X_all.loc[s_new])
+    for target_name, y_t in [('Original target', y_all), ('Without forbearance', y_clean)]:
+        p = make_model('logit').fit(Xo, y_t.loc[s_old]).predict_proba(Xn)[:, 1]
+        rows.append({'Target': target_name, 'Model': 'Stress test (train ≤2016, test ≥2017) — ' + names['logit'],
+                     'Test ROC-AUC': roc_auc_score(y_t.loc[s_new], p),
+                     'Defaults caught in riskiest 10% (%)': top_share_caught(y_t.loc[s_new], p, 0.10),
+                     'Average predicted probability (%)': p.mean() * 100,
+                     'Actual default rate (%)': y_t.loc[s_new].mean() * 100})
+    clean_compare = pd.DataFrame(rows)
+    print(clean_compare.round(3).to_string(index=False))
+    save_table(clean_compare.round(4), '20b_clean_target_comparison.csv', index=False)
+    # Reading: if the cleaner target gives a higher ROC-AUC and a stress-test probability
+    # close to the actual rate, the weakness of the original target was label noise
+    # (approved payment pauses), not a weakness of the model.
+
 # %% Section 21 — Save the final model for the Streamlit app
 # Everything the app needs to turn a new loan application into a prediction:
 # the fitted model (scaler + logistic regression), the input columns in the right order,
@@ -1148,6 +1228,16 @@ summary = pd.Series({
     'Stress test ROC-AUC (train ≤2016, test ≥2017)': round(stress.loc[names['logit'], 'ROC-AUC'], 3),
     'Pre-COVID ROC-AUC (2009–2014 only)': round(pre_auc['logit'], 3),
 }, name='Value')
+if clean_compare is not None:
+    ct = clean_compare.set_index(['Target', 'Model'])
+    stress_name = 'Stress test (train ≤2016, test ≥2017) — ' + names['logit']
+    summary['Robustness — test ROC-AUC, target without forbearance'] = round(
+        ct.loc[('Without forbearance', names['logit']), 'Test ROC-AUC'], 3)
+    summary['Robustness — % of defaults in riskiest 10%, without forbearance'] = round(
+        ct.loc[('Without forbearance', names['logit']), 'Defaults caught in riskiest 10% (%)'], 1)
+    summary['Robustness — stress test predicted vs actual (%), without forbearance'] = (
+        f"{ct.loc[('Without forbearance', stress_name), 'Average predicted probability (%)']:.2f} vs "
+        f"{ct.loc[('Without forbearance', stress_name), 'Actual default rate (%)']:.2f}")
 print(summary.to_string())
 save_table(summary, '22_summary.csv')
 

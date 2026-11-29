@@ -6,6 +6,9 @@ __pycache__/
 
 # Raw data: large, and Freddie Mac requires registration to download it — keep it out of the repo
 data_merged.csv
+data_merged_rebuilt.csv
+target_excl_forbearance.csv
+raw/
 
 # Course materials and documents with student names
 Examples:lecture/
