@@ -1054,6 +1054,32 @@ print(confusion_ev)
 save_table(confusion_ev, '18_confusion_matrix_ev_threshold.csv')
 
 
+# %% Section 18b — Reality check of the loss assumption: what did defaults actually cost?
+# The expected value above assumes a loss of 10%, 20% or 30% of the loan amount on every
+# default (scenarios from the proposal). Freddie Mac's actual_loss shows what happened.
+# Freddie Mac: actual loss is a positive value; gains are negative. Losses are only recorded
+# when a loan is disposed of (foreclosure, short sale, REO); most 90+ days late loans cure.
+# Only losses within the 60-month window are in the data, so this is a lower bound,
+# especially for newer loans. Loans from 2009–2014 have had the most time to be resolved.
+
+defaulted = df.index[y_all == 1]
+loss_pct = (data.loc[defaulted, 'actual_loss'] / df.loc[defaulted, 'orig_upb'] * 100)
+groups = {'2009–2014': df.loc[defaulted, 'vintage'] <= 2014, '2015–2020': df.loc[defaulted, 'vintage'] >= 2015,
+          'All years': pd.Series(True, index=defaulted)}
+rows = []
+for name, mask in groups.items():
+    lp = loss_pct[mask]
+    rows.append({'Loans originated': name, 'Defaults': int(mask.sum()),
+                 'Defaults with a recorded loss (%)': (lp > 0).mean() * 100,
+                 'Loss when a loss is recorded, median (% of loan)': lp[lp > 0].median(),
+                 'Loss when a loss is recorded, mean (% of loan)': lp[lp > 0].mean(),
+                 'Average loss per default (% of loan)': lp.mean()})
+realized_loss = pd.DataFrame(rows)
+print(realized_loss.round(2).to_string(index=False))
+save_table(realized_loss.round(3), '18b_realized_loss.csv', index=False)
+# Reading: if the average loss per default is close to 10%, the 10% scenario is the most
+# realistic one; 20% and 30% fit only defaults that end in a foreclosure-type sale.
+
 # %% Section 19 — Stress test: time split (train 2009–2016, test 2017–2020)
 # Same settings, trained only on older loans and tested on newer ones whose 5-year window
 # includes COVID. Besides the ranking (ROC-AUC) we check whether the probabilities still
